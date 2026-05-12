@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puck's Enchanted Forest</title>
+    <!-- PyScript styles and logic -->
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <style>
+        body { background-color: #1a1a1a; color: #f0f0f0; font-family: monospace; display: flex; justify-content: center; padding-top: 20px; }
+        py-terminal { width: 90%; max-width: 800px; border: 2px solid #2e7d32; border-radius: 8px; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body>
+    <!-- The terminal attribute creates an interactive input/output box -->
+    <script type="py" terminal>
+import time
+
+def forest_game():
+    forest_art = [
+        "🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲",
+        "         _-_",
+        "      /~~   ~~\\     ENCHANTED FOREST",
+        "   /~~         ~~\\   ",
+        "  {               }    ✨ Puck is watching... ✨",
+        "   \\  _-     -_  /",
+        "     ~  \\\\ //  ~      'Lord, what fools these mortals be!'",
+        "    _- - | | _- _",
+        "      _ -| |   -_",
+        "🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲"
+    ]
+    health, score = 3, 0
+    questions = [
+        {"q": "Puck is about to squeeze juice on your eyes! From what flower does it come?", "options": ["A) A Red Rose", "B) Love-in-idleness", "C) Nightshade"], "correct": "B"},
+        {"q": "Puck famously exclaims: 'Lord, what fools these ______ be!'", "options": ["A) Lovers", "B) Fairies", "C) Mortals"], "correct": "C"},
+        {"q": "Whose head did Puck transform into that of an 'ass' (donkey)?", "options": ["A) Bottom the Weaver", "B) Lysander", "C) Demetrius"], "correct": "A"}
+    ]
+    for line in forest_art: print(line)
+    print("\nThe mist thickens... Puck swings from a branch!\n")
+    
+    for i, item in enumerate(questions):
+        print(f"--- CHALLENGE {i+1} (Health: {'❤️' * health}) ---")
+        print(f"QUESTION: {item['q']}")
+        print("\n".join(item['options']))
+        choice = input("Your answer (A, B, or C): ").strip().upper()
+        if choice == item['correct']:
+            print("✅ Correct! You dodged the prank.\n")
+            score += 1
+        else:
+            health -= 1
+            print(f"❌ Wrong! Puck laughs! Health: {health}\n")
+            if health <= 0:
+                print("💥 GAME OVER: You've been turned into a donkey!")
+                return
+    print("🌟 PERFECT! Puck bows: 'If we shadows have offended...'") if score == 3 else print("You survived!")
+
+forest_game()
+    </script>
+</body>
+</html>
